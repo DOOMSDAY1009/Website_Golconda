@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golcondas — Andhra &amp; Hyderabadi Kitchen, GST Food Street</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16110d;
+    --bg-alt:#1e1710;
+    --panel:#241b13;
+    --maroon:#7a1f23;
+    --maroon-deep:#54151a;
+    --rust:#b5522e;
+    --gold:#d8a94a;
+    --gold-soft:#e9c876;
+    --cream:#f2e8d8;
+    --muted:#c9baa2;
+    --muted-dim:#8f8270;
+    --green:#3e5443;
+    --hair:rgba(216,169,74,0.18);
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Marcellus', serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .veg-dot, .nonveg-dot{
+    width:9px; height:9px;
+    border-radius:1px;
+    display:inline-block;
+    flex-shrink:0;
+    border:1.5px solid;
+  }
+  .veg-dot{border-color:#5f9c6a; background:transparent;}
+  .veg-dot::after{content:""; display:block; width:4px; height:4px; background:#5f9c6a; border-radius:50%; margin:1px auto;}
+  .nonveg-dot{border-color:var(--rust); background:transparent;}
+  .nonveg-dot::after{content:""; display:block; width:4px; height:4px; background:var(--rust); border-radius:50%; margin:1px auto;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background 0.4s ease, padding 0.4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(22,17,13,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between;}
+  .brand{font-family:'Marcellus',serif; font-size:22px; letter-spacing:0.06em; color:var(--cream);}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex; gap:38px; list-style:none;}
+  .navlinks a{
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--muted); position:relative; padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--gold); transition:width .35s ease;
+  }
+  .navlinks a:hover{color:var(--cream);}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    border:1px solid var(--gold); color:var(--gold-soft);
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    padding:9px 20px; transition:all .3s ease;
+  }
+  .navcta:hover{background:var(--gold); color:var(--bg);}
+  .navtoggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 18%, rgba(122,31,35,0.35), transparent 60%),
+      linear-gradient(180deg, #120d09 0%, #16110d 55%, #1a130d 100%);
+    overflow:hidden;
+    padding:140px 24px 100px;
+  }
+  .arch-skyline{
+    position:absolute; bottom:0; left:0; width:100%; opacity:0.9;
+    pointer-events:none;
+  }
+  .hero-grain{
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay; pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:2; max-width:820px;}
+  .hero-eyebrow{
+    font-size:12.5px; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold-soft); margin-bottom:26px; opacity:0;
+    animation:riseIn .9s ease forwards .2s;
+  }
+  .hero h1{
+    font-size:clamp(52px, 9vw, 108px);
+    color:var(--cream);
+    line-height:0.98;
+    opacity:0;
+    animation:riseIn 1s ease forwards .4s;
+  }
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero-tag{
+    font-family:'Marcellus',serif;
+    font-size:clamp(16px,2.2vw,20px);
+    color:var(--muted);
+    margin:26px auto 8px;
+    max-width:560px;
+    opacity:0;
+    animation:riseIn 1s ease forwards .6s;
+  }
+  .hero-sub{
+    font-size:14.5px; color:var(--muted-dim); max-width:480px; margin:0 auto 42px;
+    opacity:0; animation:riseIn 1s ease forwards .75s;
+  }
+  .hero-ctas{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+    opacity:0; animation:riseIn 1s ease forwards .9s;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    transition:all .35s ease; border:1px solid transparent; cursor:pointer;
+  }
+  .btn-solid{background:var(--gold); color:#1a1309;}
+  .btn-solid:hover{background:var(--gold-soft); transform:translateY(-2px);}
+  .btn-outline{border-color:rgba(242,232,216,0.35); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold-soft); transform:translateY(-2px);}
+
+  .hero-ratings{
+    position:relative; z-index:2;
+    display:flex; gap:36px; justify-content:center; flex-wrap:wrap;
+    margin-top:64px; opacity:0; animation:riseIn 1s ease forwards 1.05s;
+  }
+  .rating-item{text-align:center;}
+  .rating-item .num{font-family:'Marcellus',serif; font-size:26px; color:var(--gold-soft);}
+  .rating-item .src{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); margin-top:4px;}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    width:1px; height:46px; background:linear-gradient(var(--gold), transparent);
+    z-index:2;
+  }
+  .scroll-cue::after{
+    content:""; position:absolute; top:0; left:-2.5px; width:6px; height:6px;
+    background:var(--gold); border-radius:50%;
+    animation:cue 2.2s ease-in-out infinite;
+  }
+  @keyframes cue{0%{top:0; opacity:1;} 90%{opacity:0;} 100%{top:40px; opacity:0;}}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:130px 0; position:relative;}
+  .divider-arch{
+    display:flex; justify-content:center; margin:0 auto 0;
+    opacity:0.55;
+  }
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--bg-alt); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);}
+  .story-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:80px; align-items:center;}
+  .story h2{font-size:clamp(34px,4vw,50px); color:var(--cream); margin-bottom:26px;}
+  .story p{color:var(--muted); font-size:16px; margin-bottom:18px; max-width:520px;}
+  .story-signoff{font-family:'Marcellus',serif; color:var(--gold-soft); font-size:18px; margin-top:26px;}
+  .arch-frame{
+    position:relative; aspect-ratio:3/4; max-width:380px; margin:0 auto;
+    background:linear-gradient(160deg,#3a2416,#1a1108 70%);
+    clip-path:path('M0,420 L0,140 C0,60 60,0 150,0 C240,0 300,60 300,140 L300,420 Z');
+    display:flex; align-items:flex-end; justify-content:center; padding:36px 24px;
+    border:1px solid var(--hair);
+  }
+  .arch-frame-inner{
+    text-align:center; color:var(--muted-dim); font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+  }
+  .arch-frame svg{position:absolute; inset:0; width:100%; height:100%;}
+
+  /* ---------- SPECIALS ---------- */
+  .specials{background:var(--bg);}
+  .specials-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; flex-wrap:wrap; gap:20px;}
+  .specials-head h2{font-size:clamp(32px,4vw,46px); color:var(--cream);}
+  .must-try{
+    display:inline-block; background:var(--maroon); color:var(--gold-soft);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    padding:6px 14px; border-radius:2px; margin-bottom:14px;
+  }
+  .specials-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--hair); border:1px solid var(--hair);
+  }
+  .special-card{
+    background:var(--bg-alt); padding:38px 26px; text-align:left;
+    transition:background .35s ease, transform .35s ease;
+    position:relative;
+  }
+  .special-card:hover{background:var(--panel); transform:translateY(-4px);}
+  .special-card .idx{font-family:'Marcellus',serif; font-size:13px; color:var(--gold); opacity:0.7; margin-bottom:22px;}
+  .special-card h3{font-size:19px; color:var(--cream); margin-bottom:10px; line-height:1.3;}
+  .special-card p{font-size:13px; color:var(--muted-dim); margin-bottom:18px; min-height:36px;}
+  .special-card .price{font-family:'Marcellus',serif; font-size:20px; color:var(--gold-soft);}
+  .special-card .price::before{content:"₹";  font-size:14px; margin-right:2px; opacity:0.8;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--bg-alt); border-top:1px solid var(--hair);}
+  .menu-head{text-align:center; margin-bottom:20px;}
+  .menu-head h2{font-size:clamp(34px,4vw,50px); color:var(--cream);}
+  .menu-head p{color:var(--muted); max-width:520px; margin:16px auto 0; font-size:15px;}
+  .tabs{
+    display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+    margin:50px 0 46px; border-bottom:1px solid var(--hair); padding-bottom:0;
+  }
+  .tab-btn{
+    background:none; border:none; color:var(--muted-dim);
+    font-family:'Work Sans',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:12px 16px; cursor:pointer; position:relative; transition:color .3s ease;
+  }
+  .tab-btn::after{
+    content:""; position:absolute; left:16px; right:16px; bottom:-1px; height:2px;
+    background:var(--gold); transform:scaleX(0); transition:transform .3s ease; transform-origin:center;
+  }
+  .tab-btn:hover{color:var(--cream);}
+  .tab-btn.active{color:var(--gold-soft);}
+  .tab-btn.active::after{transform:scaleX(1);}
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block; animation:fadeUp .5s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .menu-subgroup{margin-bottom:36px;}
+  .menu-subgroup h4{
+    font-family:'Marcellus',serif; font-size:15px; color:var(--gold);
+    letter-spacing:0.06em; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--hair);
+  }
+  .menu-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 56px;}
+  .menu-item{
+    display:flex; align-items:baseline; gap:8px;
+    padding:10px 0; border-bottom:1px dotted rgba(201,186,162,0.22);
+  }
+  .menu-item .dot-wrap{display:flex; align-items:center; padding-bottom:3px;}
+  .menu-item .name{font-size:14.5px; color:var(--cream); font-weight:400;}
+  .menu-item .leader{flex:1; border-bottom:1px dotted rgba(201,186,162,0.3); margin:0 2px; transform:translateY(-4px);}
+  .menu-item .price{font-family:'Marcellus',serif; font-size:14.5px; color:var(--gold-soft); white-space:nowrap;}
+  .menu-item .price::before{content:"₹"; font-size:11px; opacity:0.75; margin-right:1px;}
+
+  .menu-note{
+    text-align:center; margin-top:50px; font-size:13px; color:var(--muted-dim);
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--bg);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:180px; gap:14px;
+  }
+  .g-tile{
+    position:relative; overflow:hidden; border-radius:1px;
+    display:flex; align-items:flex-end; padding:18px;
+    transition:transform .5s ease;
+  }
+  .g-tile:hover{transform:scale(0.98);}
+  .g-tile span{position:relative; z-index:2; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream); opacity:0.9;}
+  .g-tile::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55));}
+  .g1{grid-column:span 2; grid-row:span 2; background:radial-gradient(circle at 30% 20%, #8a3a1f, #2a1108 75%);}
+  .g2{background:radial-gradient(circle at 70% 30%, #6c1c20, #1c0c0c 75%);}
+  .g3{background:radial-gradient(circle at 50% 60%, #3e5443, #14120c 75%);}
+  .g4{grid-row:span 2; background:radial-gradient(circle at 40% 70%, #9a6a1f, #241708 75%);}
+  .g5{background:radial-gradient(circle at 60% 40%, #b5522e, #1e0f0a 75%);}
+  .g6{background:radial-gradient(circle at 50% 50%, #7a1f23, #180a0a 75%);}
+  .steam{
+    position:absolute; width:2px; background:rgba(242,232,216,0.35); border-radius:2px;
+    filter:blur(1px); animation:steamRise 4s ease-in-out infinite;
+  }
+  @keyframes steamRise{
+    0%{height:0; opacity:0; transform:translateY(0) scaleX(1);}
+    30%{opacity:0.6;}
+    100%{height:60px; opacity:0; transform:translateY(-70px) scaleX(1.6);}
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--bg-alt); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);}
+  .rev-stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--hair); border:1px solid var(--hair); margin-bottom:70px;
+  }
+  .rev-stat{background:var(--bg-alt); padding:34px 20px; text-align:center;}
+  .rev-stat .n{font-family:'Marcellus',serif; font-size:32px; color:var(--gold-soft);}
+  .rev-stat .l{font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); margin-top:8px;}
+  .rev-stat .c{font-size:11px; color:var(--muted-dim); margin-top:2px;}
+  .quote-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .quote{border-left:2px solid var(--gold); padding-left:26px;}
+  .quote p{font-family:'Marcellus',serif; font-size:19px; color:var(--cream); line-height:1.5; margin-bottom:14px;}
+  .quote .who{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim);}
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--bg);}
+  .visit-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px;}
+  .visit h2{font-size:clamp(32px,4vw,46px); color:var(--cream); margin-bottom:30px;}
+  .visit-row{display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--hair);}
+  .visit-row .k{width:110px; flex-shrink:0; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);}
+  .visit-row .v{color:var(--muted); font-size:15px;}
+  .visit-row .v small{display:block; color:var(--muted-dim); font-size:12.5px; margin-top:3px;}
+  .map-frame{border:1px solid var(--hair); overflow:hidden; min-height:400px; position:relative; filter:grayscale(0.4) sepia(0.15) contrast(1.05);}
+  .map-frame iframe{width:100%; height:100%; min-height:400px; border:0; display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bg-alt); border-top:1px solid var(--hair); padding:70px 0 30px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:50px; margin-bottom:60px;}
+  .foot-brand{font-family:'Marcellus',serif; font-size:24px; color:var(--cream); margin-bottom:14px;}
+  .foot-brand span{color:var(--gold);}
+  .foot-tag{color:var(--muted-dim); font-size:13.5px; max-width:280px;}
+  .foot-col h5{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:18px;}
+  .foot-col a, .foot-col p{display:block; color:var(--muted); font-size:14px; margin-bottom:10px; transition:color .3s ease;}
+  .foot-col a:hover{color:var(--gold-soft);}
+  .foot-bottom{
+    border-top:1px solid var(--hair); padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    font-size:12px; color:var(--muted-dim);
+  }
+  .to-top{color:var(--gold); cursor:pointer; letter-spacing:0.1em; text-transform:uppercase; font-size:11px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .navlinks{display:none;}
+    .story-grid, .visit-grid{grid-template-columns:1fr; gap:50px;}
+    .specials-grid{grid-template-columns:repeat(2,1fr);}
+    .menu-cols{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px;}
+    .g1{grid-column:span 2;}
+    .rev-stats{grid-template-columns:repeat(2,1fr);}
+    .quote-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr; gap:36px;}
+    section{padding:90px 0;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .specials-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .hero-ratings{gap:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="brand">GOLCOND<span>A</span>S</div>
+    <ul class="navlinks">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#visit" class="navcta">Directions</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <svg class="arch-skyline" viewBox="0 0 1200 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 L0,140 C0,90 40,60 90,60 C140,60 180,90 180,140 L180,150 L220,150 L220,110 C220,60 265,25 320,25 C375,25 420,60 420,110 L420,150 L470,150 L470,150 L470,100 C470,55 510,20 560,20 C610,20 650,55 650,100 L650,150 L700,150 L700,130 C700,80 745,45 800,45 C855,45 900,80 900,130 L900,150 L950,150 L950,100 C950,60 990,30 1040,30 C1090,30 1130,60 1130,100 L1130,220 Z" fill="#0f0b07" opacity="0.9"/>
+    <path d="M0,220 L0,170 C0,150 20,135 45,135 C70,135 90,150 90,170 L90,220 Z M150,220 L150,160 C150,130 175,105 210,105 C245,105 270,130 270,160 L270,220 Z M330,220 L330,150 C330,105 375,70 430,70 C485,70 530,105 530,150 L530,220 Z M600,220 L600,165 C600,140 625,120 655,120 C685,120 710,140 710,165 L710,220 Z M780,220 L780,145 C780,110 815,82 860,82 C905,82 940,110 940,145 L940,220 Z M1010,220 L1010,168 C1010,145 1032,127 1060,127 C1088,127 1110,145 1110,168 L1110,220 Z" fill="#1a130d" opacity="0.7"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">GST Food Street · Guduvanchery · Chennai</div>
+    <h1>Deccan Fire,<br><em>Ladled</em> With Legacy</h1>
+    <p class="hero-tag">Andhra heat and Hyderabadi ceremony, dum-cooked the way GST Food Street has known it for years.</p>
+    <p class="hero-sub">Slow biryanis, chargrilled tandoor, and a kitchen that never turns the flame down. Named for the fort that once guarded the Deccan's spice roads.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-solid">View Full Menu</a>
+      <a href="#visit" class="btn btn-outline">Order Online</a>
+    </div>
+    <div class="hero-ratings">
+      <div class="rating-item"><div class="num">4.4</div><div class="src">Swiggy · 5.7k</div></div>
+      <div class="rating-item"><div class="num">4.0</div><div class="src">Google · 1.5k</div></div>
+      <div class="rating-item"><div class="num">4.5</div><div class="src">Justdial · 1.3k</div></div>
+      <div class="rating-item"><div class="num">4.0</div><div class="src">Zomato · 179</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <div class="eyebrow">The Legacy</div>
+      <h2>Named for a fort that never let its guard — or its fire — down.</h2>
+      <p>Golconda once ruled the diamond and spice trade of the Deccan, its kitchens feeding armies and nizams alike. Golcondas borrows that same appetite: unapologetically Andhra in its chilli, unmistakably Hyderabadi in its dum biryani.</p>
+      <p>Every handi here is sealed and slow-cooked the traditional way — rice and meat layered, dum-set over embers, opened only at the table. The starters lean Guntur-hot; the curries carry Rayalaseema's tang. Nothing here is toned down for comfort.</p>
+      <p>Set right on GST Food Street, the kitchen runs long tables and longer waits on weekend nights — the surest sign the biryani's worth it.</p>
+      <div class="story-signoff">— The Golcondas Kitchen</div>
+    </div>
+    <div class="reveal">
+      <div class="arch-frame">
+        <div class="arch-frame-inner">Est. on GST Food Street<br>Guduvanchery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPECIALS ================= -->
+<section class="specials" id="specials">
+  <div class="wrap">
+    <div class="specials-head reveal">
+      <div>
+        <span class="must-try">Must Try</span>
+        <h2>Golcondas Chef Specials</h2>
+      </div>
+      <p style="color:var(--muted); max-width:360px; font-size:14.5px;">The four dishes the kitchen puts its name behind — order these before anything else.</p>
+    </div>
+    <div class="specials-grid reveal" id="specialsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div class="eyebrow" style="justify-content:center;">The Full Spread</div>
+      <h2>Menu</h2>
+      <p>Soups to family-pack biryanis — everything on the GST Food Street counter, priced exactly as served.</p>
+    </div>
+    <div class="tabs reveal" id="tabBar"></div>
+    <div id="menuPanels"></div>
+    <div class="menu-note">
+      <span class="veg-dot"></span> Veg &nbsp;&nbsp; <span class="nonveg-dot"></span> Non-Veg &nbsp;&nbsp;·&nbsp;&nbsp; Prices in ₹, approx. and subject to change
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center; margin-bottom:50px;">
+      <div class="eyebrow" style="justify-content:center;">A Taste of the Counter</div>
+      <h2 style="font-size:clamp(32px,4vw,46px); color:var(--cream);">From the Handi</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-tile g1"><span>Dum Biryani, straight off the seal</span></div>
+      <div class="g-tile g2"><span>Guntur Chilli Chicken 65</span></div>
+      <div class="g-tile g3"><span>Hariyali Paneer Tikka</span></div>
+      <div class="g-tile g4"><span>Tandoor, always lit</span></div>
+      <div class="g-tile g5"><span>Andhra Natukodi Pulusu</span></div>
+      <div class="g-tile g6"><span>GST Food Street after dark</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="justify-content:center;">Word On The Street</div>
+      <h2 style="text-align:center; font-size:clamp(32px,4vw,46px); color:var(--cream); margin-bottom:50px;">What Guests Say</h2>
+    </div>
+    <div class="rev-stats reveal">
+      <div class="rev-stat"><div class="n">4.4</div><div class="l">Swiggy</div><div class="c">5,700 reviews</div></div>
+      <div class="rev-stat"><div class="n">4.0</div><div class="l">Google</div><div class="c">1,454 reviews</div></div>
+      <div class="rev-stat"><div class="n">4.5</div><div class="l">Justdial</div><div class="c">1,316 votes</div></div>
+      <div class="rev-stat"><div class="n">4.0</div><div class="l">Zomato</div><div class="c">179 votes</div></div>
+    </div>
+    <div class="quote-grid reveal">
+      <div class="quote">
+        <p>"The biryani earned full marks, the ambience close behind — only the portion-to-price ratio gave me pause."</p>
+        <div class="who">— Samantha P., Google Reviews</div>
+      </div>
+      <div class="quote">
+        <p>"We went heavy on the starters and biryani both — every plate came back clean."</p>
+        <div class="who">— Gargee P., Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <div class="eyebrow">Find Us</div>
+      <h2>Visit the Counter</h2>
+      <div class="visit-row">
+        <div class="k">Address</div>
+        <div class="v">GST Food Street, Guduvanchery<br>Maraimalai Nagar, Tamil Nadu 603202</div>
+      </div>
+      <div class="visit-row">
+        <div class="k">Hours</div>
+        <div class="v">Daily, 11:00 AM onward<br><small>Kitchen runs busiest around 8 PM — expect a short wait</small></div>
+      </div>
+      <div class="visit-row">
+        <div class="k">Phone</div>
+        <div class="v"><a href="tel:+916300072275">063000 72275</a></div>
+      </div>
+      <div class="visit-row">
+        <div class="k">Services</div>
+        <div class="v">Dine-in · Order Online · Private Dining Room · Happy-Hour Food</div>
+      </div>
+      <div style="display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;">
+        <a href="#" class="btn btn-solid">Order on Swiggy</a>
+        <a href="#" class="btn btn-outline">Order on Zomato</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-frame">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=Golcondas+Restaurant+GST+Food+Street+Guduvanchery&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">GOLCOND<span>A</span>S</div>
+        <p class="foot-tag">Andhra &amp; Hyderabadi kitchen on GST Food Street, Guduvanchery — dum biryani, tandoor, and chilli that means it.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#story">Our Story</a>
+        <a href="#specials">Chef Specials</a>
+        <a href="#menu">Full Menu</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="foot-col">
+        <h5>Order</h5>
+        <a href="#">Swiggy</a>
+        <a href="#">Zomato</a>
+        <a href="#">Justdial</a>
+        <a href="tel:+916300072275">Call Counter</a>
+      </div>
+      <div class="foot-col">
+        <h5>Follow</h5>
+        <a href="#">Instagram — @golcondascafe</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Golcondas. GST Food Street, Guduvanchery.</div>
+      <div class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- header scroll state ---------- */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- chef specials data ---------- */
+const specials = [
+  {name:"Special Natukodi Pulusu", desc:"Country chicken, slow-simmered Andhra style", price:274},
+  {name:"Rayalaseema Ragi Sangati", desc:"Millet balls, the Rayalaseema way", price:148},
+  {name:"Andhra Garelu", desc:"Crisp lentil fritters, house recipe", price:182},
+  {name:"Andhra Mutton Pulusu", desc:"Tangy, chilli-forward mutton curry", price:297},
+];
+const grid = document.getElementById('specialsGrid');
+specials.forEach((s,i) => {
+  grid.innerHTML += `
+    <div class="special-card">
+      <div class="idx">0${i+1}</div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <div class="price">${s.price}</div>
+    </div>`;
+});
+
+/* ---------- menu data ---------- */
+const menu = {
+  "Soups": {
+    groups: [
+      { title:"Veg Soups", items:[
+        ["Veg Sweet Corn Soup",100,0],["Hot & Sour Veg Soup",100,0],["Veg Clear Soup",100,0],
+        ["Tomato Soup",100,0],["Veg Manchow Soup",110,0],["Cream of Mushroom Soup",110,0],
+        ["Lemon Coriander Soup",100,0],["Golcondas Chef Special Veg Soup",120,0]
+      ]},
+      { title:"Non-Veg Soups", items:[
+        ["Chicken Sweet Corn Soup",110,1],["Hot & Sour Chicken Soup",110,1],["Chicken Clear Soup",110,1],
+        ["Chicken Manchow Soup",120,1],["Chicken Black Pepper Soup",110,1],["Mutton Soup",125,1],
+        ["Dragon Chicken Soup",110,1],["Golcondas Chef Special NV Soup",130,1]
+      ]}
+    ]
+  },
+  "Veg Starters": {
+    groups: [
+      { title:"Veg Starters", items:[
+        ["Veg Manchurian",200,0],["Gobi Manchurian / Fry",200,0],["Gobi 65",200,0],["Chilli Gobi",200,0],
+        ["Mushroom Chilli",200,0],["Mushroom Manchurian",200,0],["Mushroom Salt & Pepper",200,0],
+        ["Paneer Manchurian / Vepudu",210,0],["Chilli Paneer",210,0],["Paneer Salt & Pepper",210,0],
+        ["Paneer Tikka",215,0],["Paneer Pakoda",210,0],["Baby Corn Manchurian",200,0],["Chilli Baby Corn",200,0],
+        ["Spicy Fried Babycorn",200,0],["Crispy Babycorn",200,0],["Crispy Vegtable",200,0],
+        ["Paneer - 65",210,0],["Mushroom - 65",210,0],["Veg - 65",200,0]
+      ]}
+    ]
+  },
+  "Chicken Starters": {
+    groups: [
+      { title:"Chicken Starters", items:[
+        ["Chilly Chicken",210,1],["Konaseema Chicken - 65",210,1],["Hyderabad Chicken - 65",230,1],
+        ["Chicken - 65",230,1],["Chicken Mejestic (Boneless)",230,1],["Chicken Lollypop (6pc)",230,1],
+        ["Chicken Manchurian",230,1],["Honey Chicken",210,1],["Dragon Chicken",230,1],
+        ["Punjabi Handi Crispy Chicken",230,1],["Nellore Pepper Chicken (12pc)",230,1],["Sezwan Chicken",230,1],
+        ["Lemon Chicken",230,1],["Ginger Chicken",230,1],["Garlic Chicken",230,1],["Apollo Chicken",230,1],
+        ["Chicken Sangrella",230,1],["Hong Kong Chicken",230,1],["Chicken - 99",230,1],["Chicken Pakodi",230,1]
+      ]}
+    ]
+  },
+  "Mutton, Prawns, Fish & Egg": {
+    groups: [
+      { title:"Mutton Starters", items:[
+        ["Mutton Manchurian",280,1],["Chilly Mutton",280,1],["Mutton Keema Balls",290,1],
+        ["Mutton - 65 (Boneless)",290,1],["Andhra Mutton Fry (Bone / Boneless)",290,1],["Mutton Chukka",290,1]
+      ]},
+      { title:"Prawns Starters", items:[
+        ["Prawn Manchurian",274,1],["Chilly Prawns",274,1],["Prawn - 65",274,1],
+        ["Andhra Prawns Fry",274,1],["Golden Fried Prawns",274,1],["Loose Prawns",274,1]
+      ]},
+      { title:"Fish Starters", items:[
+        ["Apollo Fish",250,1],["Chilly Fish",250,1],["Fish - 65",250,1],["Fish Majestic",250,1],
+        ["Pepper Fish",250,1],["Fish Amritsari",250,1],["Fish Manchurian",250,1],
+        ["Ginger Fish",250,1],["Finger Fish",250,1]
+      ]},
+      { title:"Egg Starters", items:[
+        ["Chilli Egg",150,1],["Egg - 65",150,1],["Egg Manchurian",150,1],["Egg Bhurji",100,1]
+      ]}
+    ]
+  },
+  "Tandoori": {
+    groups: [
+      { title:"Tandoori — Veg", items:[
+        ["Paneer Tikka",215,0],["Hariyali Paneer Tikka",230,0],["Veg Harabhara Kabab",215,0]
+      ]},
+      { title:"Tandoori — Non-Veg", items:[
+        ["Tandoori Chicken (Half)",230,1],["Tandoori Chicken (Full)",400,1],["Chicken Tikka",220,1],
+        ["Lahsuni Kabab",240,1],["Tangdi Kabab (2pc)",180,1],["Tangdi Kabab (4pc)",300,1],
+        ["Chicken Reshmi Kabab",240,1],["Hyderabadi Chicken Kabab",240,1],["Hari Mirch Kabab",240,1],
+        ["Adarki Kabab",240,1],["Afghani Kabab",240,1],["Tandoori Fish Fry",350,1],["Fish Tikka",290,1]
+      ]}
+    ]
+  },
+  "Curries": {
+    groups: [
+      { title:"Chicken Mains / Curry", items:[
+        ["Butter Chicken Masala",230,1],["Chicken Tikka Masala",230,1],["Kadai Chicken",220,1],
+        ["Afghani Chicken Curry",250,1],["Methi Chicken",220,1],["Chicken Mughlai Curry",230,1],
+        ["Hyderabadi Chicken Curry",220,1],["Chicken Kolhapuri",240,1],["Andhra Chicken Curry (Bone)",210,1],
+        ["Andhra Chicken Curry (Boneless)",230,1],["Andhra Chicken Fry (Bone)",240,1],
+        ["Andhra Chicken Fry (Boneless)",250,1],["Andhra Natukodi Fry",270,1],["Andhra Chicken Roast",240,1],
+        ["Guntur Gongura Chicken Curry",230,1],["Andhra Natukodi Pulusu",260,1],["Chicken Musallam",240,1],
+        ["Achari Chicken",230,1],["Punjabi Chicken (Boneless)",240,1]
+      ]}
+    ]
+  },
+  "Biryani": {
+    groups: [
+      { title:"Biryani — Veg", items:[
+        ["Mixed Veg Biryani",200,0],["Mushroom Biryani",205,0],["Paneer Bhurji Biryani",205,0],
+        ["Cashew Biryani",205,0],["Veg Paulav",200,0],["Golcondas Chef Spl Veg Biryani",215,0]
+      ]},
+      { title:"Biryani — Non-Veg", items:[
+        ["Biryani Rice",160,1],["Hyderabad Chicken Dum Biryani",230,1],
+        ["Special Chicken Biryani (Boneless)",230,1],["Fry Piece Chicken Biryani (Bone)",220,1],
+        ["Joints Biryani",250,1],["Chicken Roast Biryani",250,1],["Chicken Lollypop Biryani",240,1],
+        ["Guntur Gongura Chicken Biryani",250,1],["Andhra Natukodi Biryani",260,1],
+        ["Guntur Avakaya Biryani",240,1],["Ulavacharu Biryani",250,1],
+        ["Golcondas Chefs Spl Chicken Biryani",270,1],["Mutton Dum Biryani",280,1],
+        ["Mutton Fry Piece Biryani (Bone)",270,1],["Mutton Keema Biryani",290,1],
+        ["Golcondas Chefs Spl Mutton Biryani",290,1],["Fish Biryani",260,1],
+        ["Prawns Biryani",260,1],["Egg Biryani",190,1]
+      ]}
+    ]
+  },
+  "Family Pack": {
+    groups: [
+      { title:"Family Pack Biryani", items:[
+        ["Hyderabad Chicken Dum Biryani",650,1],["Chicken Fry Piece Biryani",650,1],
+        ["Guntur Gongura Chicken Biryani",670,1],["Andhra Natukodi Chicken Biryani",680,1],
+        ["Chicken Roast Biryani",660,1]
+      ]}
+    ]
+  },
+  "Chef Specials": {
+    groups: [
+      { title:"Golcondas Chef Specials", items:[
+        ["Special Natukodi Pulusu",274,1],["Rayalaseema Ragi Sangati",148,0],
+        ["Andhra Garelu",182,0],["Andhra Mutton Pulusu",297,1]
+      ]}
+    ]
+  }
+};
+
+const tabBar = document.getElementById('tabBar');
+const panelsWrap = document.getElementById('menuPanels');
+const cats = Object.keys(menu);
+
+cats.forEach((cat, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i===0 ? ' active' : '');
+  btn.textContent = cat;
+  btn.dataset.cat = cat;
+  btn.addEventListener('click', () => selectTab(cat));
+  tabBar.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'menu-panel' + (i===0 ? ' active' : '');
+  panel.dataset.cat = cat;
+  menu[cat].groups.forEach(g => {
+    let itemsHtml = g.items.map(([name, price, nonveg]) => `
+      <div class="menu-item">
+        <span class="dot-wrap">${nonveg ? '<span class="nonveg-dot"></span>' : '<span class="veg-dot"></span>'}</span>
+        <span class="name">${name}</span>
+        <span class="leader"></span>
+        <span class="price">${price}</span>
+      </div>`).join('');
+    panel.innerHTML += `
+      <div class="menu-subgroup">
+        <h4>${g.title}</h4>
+        <div class="menu-cols">${itemsHtml}</div>
+      </div>`;
+  });
+  panelsWrap.appendChild(panel);
+});
+
+function selectTab(cat){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+}
+
+/* ---------- steam wisps in gallery ---------- */
+document.querySelectorAll('.g-tile').forEach(tile => {
+  for(let i=0;i<3;i++){
+    const s = document.createElement('div');
+    s.className = 'steam';
+    s.style.left = (20 + Math.random()*60) + '%';
+    s.style.bottom = '40%';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    tile.appendChild(s);
+  }
+});
+</script>
+</body>
+</html>
